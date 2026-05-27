@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Mapa GTA V</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: black;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        min-height: 100vh;
+
+        padding: 30px;
+
+        overflow-x: hidden;
+
+        font-family: Arial, sans-serif;
+      }
+
+      /* BOTÃO VOLTAR */
+
+      .voltar {
+        position: fixed;
+
+        top: 20px;
+        left: 20px;
+
+        padding: 12px 25px;
+
+        background: rgba(0, 0, 0, 0.7);
+
+        color: white;
+
+        text-decoration: none;
+
+        border: 2px solid lime;
+
+        border-radius: 10px;
+
+        font-size: 18px;
+
+        box-shadow:
+          0 0 10px lime,
+          0 0 20px lime;
+
+        transition: 0.3s;
+
+        z-index: 1000;
+      }
+
+      .voltar:hover {
+        transform: scale(1.1);
+
+        background: lime;
+
+        color: black;
+
+        box-shadow:
+          0 0 20px lime,
+          0 0 40px lime;
+      }
+
+      /* TÍTULO */
+
+      .titulo-mapa {
+        width: 500px;
+
+        margin-bottom: 40px;
+
+        margin-top: 40px;
+
+        padding: 20px;
+
+        text-align: center;
+
+        background: rgba(0, 0, 0, 0.7);
+
+        border: 2px solid lime;
+
+        border-radius: 15px;
+
+        box-shadow:
+          0 0 10px lime,
+          0 0 20px lime,
+          0 0 40px lime;
+
+        animation: brilho 2s infinite alternate;
+
+        z-index: 2;
+      }
+
+      .titulo-mapa h1 {
+        color: white;
+
+        font-size: 40px;
+
+        letter-spacing: 5px;
+
+        text-shadow:
+          0 0 10px lime,
+          0 0 20px lime;
+      }
+
+      /* MAPAS */
+
+      .mapas {
+        display: flex;
+
+        gap: 30px;
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+
+        z-index: 2;
+      }
+
+      .mapas img {
+        width: 700px;
+
+        border: 3px solid lime;
+
+        border-radius: 15px;
+
+        box-shadow: 0 0 30px lime;
+
+        transition: 0.4s;
+      }
+
+      .mapas img:hover {
+        transform: scale(1.03);
+
+        box-shadow:
+          0 0 20px lime,
+          0 0 40px lime,
+          0 0 60px lime;
+      }
+
+      /* LOADING SCREEN */
+
+      .loading-screen {
+        position: fixed;
+
+        top: 0;
+        left: 0;
+
+        width: 100%;
+        height: 100vh;
+
+        z-index: 99999;
+
+        overflow: hidden;
+
+        animation: fadeOut 4s forwards;
+      }
+
+      .loading-bg {
+        position: absolute;
+
+        width: 100%;
+        height: 100%;
+
+        object-fit: cover;
+
+        filter: brightness(0.3);
+
+        transform: scale(1.1);
+      }
+
+      .loading-content {
+        position: relative;
+
+        z-index: 2;
+
+        width: 100%;
+        height: 100%;
+
+        display: flex;
+
+        flex-direction: column;
+
+        justify-content: center;
+        align-items: center;
+
+        backdrop-filter: blur(3px);
+      }
+
+      .logo-gta {
+        width: 320px;
+
+        margin-bottom: 30px;
+
+        animation: floatLogo 2s ease-in-out infinite;
+
+        filter: drop-shadow(0 0 25px lime);
+      }
+
+      .loader {
+        width: 90px;
+        height: 90px;
+
+        border: 8px solid rgba(255, 255, 255, 0.2);
+
+        border-top: 8px solid lime;
+
+        border-radius: 50%;
+
+        animation: spin 1s linear infinite;
+
+        box-shadow:
+          0 0 20px lime,
+          0 0 40px lime;
+      }
+
+      .loading-content h2 {
+        margin-top: 25px;
+
+        color: white;
+
+        font-size: 28px;
+
+        letter-spacing: 4px;
+
+        text-shadow:
+          0 0 5px lime,
+          0 0 10px lime,
+          0 0 20px lime;
+      }
+
+      /* ANIMAÇÕES */
+
+      @keyframes spin {
+        from {
+          transform: rotate(0deg);
+        }
+
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes floatLogo {
+        0% {
+          transform: translateY(0);
+        }
+
+        50% {
+          transform: translateY(-15px);
+        }
+
+        100% {
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes brilho {
+        from {
+          transform: scale(1);
+        }
+
+        to {
+          transform: scale(1.03);
+
+          box-shadow:
+            0 0 20px lime,
+            0 0 40px lime,
+            0 0 60px lime;
+        }
+      }
+
+      @keyframes fadeOut {
+        0%,
+        85% {
+          opacity: 1;
+        }
+
+        100% {
+          opacity: 0;
+          visibility: hidden;
+          pointer-events: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="loading-screen">
+      <img class="loading-bg" src="gta.img/wp5334263.jpg" />
+
+      <div class="loading-content">
+        <img class="logo-gta" src="gta.img/GTA-5-Logo-650x366.png" />
+
+        <div class="loader"></div>
+
+        <h2>Carregando Los Santos...</h2>
+      </div>
+    </div>
+
+    <a class="voltar" href="index.html">⬅ VOLTAR</a>
+
+    <div class="titulo-mapa">
+      <h1>MAPA DE LOS SANTOS</h1>
+    </div>
+
+    <div class="mapas">
+      <img src="gta.img/c6a09137e064bec63d04e49e6191089b.jpg" />
+
+      <img src="gta.img/karta-postavok-army-i-crime.jpg" />
+    </div>
+  </body>
+</html>

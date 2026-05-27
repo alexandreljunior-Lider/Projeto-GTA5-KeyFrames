@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <title>GTA ONLINE</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: rgba(0, 0, 0, 0);
+        font-family: Arial, sans-serif;
+        overflow-x: hidden;
+        color: white;
+      }
+
+      .bg {
+        position: fixed;
+
+        top: 0;
+        left: 0;
+
+        width: 100%;
+        height: 100vh;
+
+        object-fit: cover;
+
+        z-index: -2;
+
+        filter: brightness(0.3);
+      }
+
+      .overlay {
+        position: fixed;
+
+        top: 0;
+        left: 0;
+
+        width: 100%;
+        height: 100vh;
+
+        background: rgba(0, 0, 0, 0);
+
+        z-index: -1;
+      }
+
+      .voltar {
+        position: fixed;
+
+        top: 20px;
+        left: 20px;
+
+        padding: 12px 25px;
+
+        background: rgba(0, 0, 0, 0.7);
+
+        color: white;
+
+        text-decoration: none;
+
+        border: 2px solid lime;
+
+        border-radius: 10px;
+
+        font-size: 18px;
+
+        box-shadow:
+          0 0 10px lime,
+          0 0 20px lime;
+
+        transition: 0.3s;
+
+        z-index: 1000;
+      }
+
+      .voltar:hover {
+        transform: scale(1.1);
+
+        background: lime;
+
+        color: rgba(0, 0, 0, 0);
+
+        box-shadow:
+          0 0 20px lime,
+          0 0 40px lime;
+      }
+
+      .titulo-online {
+        width: 600px;
+
+        margin: 40px auto;
+
+        padding: 20px;
+
+        text-align: center;
+
+        background: rgba(0, 0, 0, 0.116);
+
+        border: 2px solid lime;
+
+        border-radius: 15px;
+
+        box-shadow:
+          0 0 10px lime,
+          0 0 20px lime,
+          0 0 40px lime;
+
+        animation: brilho 2s infinite alternate;
+      }
+
+      .titulo-online h1 {
+        font-size: 45px;
+
+        letter-spacing: 5px;
+
+        text-shadow:
+          0 0 10px lime,
+          0 0 20px lime;
+      }
+
+      /* CARDS */
+
+      .cards-online {
+        width: 100%;
+
+        display: flex;
+
+        justify-content: center;
+
+        flex-wrap: wrap;
+
+        gap: 40px;
+
+        padding: 50px;
+      }
+
+      .card {
+        width: 350px;
+
+        background: rgba(0, 0, 0, 0.062);
+
+        border: 2px solid lime;
+
+        border-radius: 20px;
+
+        overflow: hidden;
+
+        transition: 0.4s;
+
+        box-shadow:
+          0 0 15px lime,
+          0 0 30px rgba(0, 255, 0, 0.4);
+
+        backdrop-filter: blur(5px);
+      }
+
+      .card:hover {
+        transform: translateY(-10px) scale(1.03);
+
+        box-shadow:
+          0 0 25px lime,
+          0 0 50px lime;
+      }
+
+      .card img {
+        width: 100%;
+        height: 220px;
+
+        object-fit: cover;
+      }
+
+      .conteudo-card {
+        padding: 20px;
+      }
+
+      .conteudo-card h2 {
+        margin-bottom: 15px;
+
+        color: lime;
+
+        font-size: 28px;
+
+        text-shadow:
+          0 0 10px lime,
+          0 0 20px lime;
+      }
+
+      .conteudo-card p {
+        color: #ddd;
+
+        line-height: 1.6;
+
+        font-size: 16px;
+      }
+
+      /* LOADING SCREEN */
+
+      .loading-screen {
+        position: fixed;
+
+        top: 0;
+        left: 0;
+
+        width: 100%;
+        height: 100vh;
+
+        z-index: 99999;
+
+        overflow: hidden;
+
+        animation: fadeOut 4s forwards;
+      }
+
+      .loading-bg {
+        position: absolute;
+
+        width: 100%;
+        height: 100%;
+
+        object-fit: cover;
+
+        filter: brightness(0.3);
+
+        transform: scale(1.1);
+      }
+
+      .loading-content {
+        position: relative;
+
+        z-index: 2;
+
+        width: 100%;
+        height: 100%;
+
+        display: flex;
+
+        flex-direction: column;
+
+        justify-content: center;
+        align-items: center;
+
+        backdrop-filter: blur(3px);
+      }
+
+      .logo-gta {
+        width: 320px;
+
+        margin-bottom: 30px;
+
+        animation: floatLogo 2s ease-in-out infinite;
+
+        filter: drop-shadow(0 0 25px lime);
+      }
+
+      .loader {
+        width: 90px;
+        height: 90px;
+
+        border: 8px solid rgb(255, 255, 255);
+
+        border-top: 8px solid lime;
+
+        border-radius: 50%;
+
+        animation: spin 1s linear infinite;
+
+        box-shadow:
+          0 0 20px lime,
+          0 0 40px lime;
+      }
+
+      .loading-content h2 {
+        margin-top: 25px;
+
+        color: white;
+
+        font-size: 28px;
+
+        letter-spacing: 4px;
+
+        text-shadow:
+          0 0 5px lime,
+          0 0 10px lime,
+          0 0 20px lime;
+      }
+
+      /* ANIMAÇÕES */
+
+      @keyframes spin {
+        from {
+          transform: rotate(0deg);
+        }
+
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes floatLogo {
+        0% {
+          transform: translateY(0);
+        }
+
+        50% {
+          transform: translateY(-15px);
+        }
+
+        100% {
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes brilho {
+        from {
+          transform: scale(1);
+        }
+
+        to {
+          transform: scale(1.03);
+
+          box-shadow:
+            0 0 20px lime,
+            0 0 40px lime,
+            0 0 60px lime;
+        }
+      }
+
+      @keyframes fadeOut {
+        0%,
+        85% {
+          opacity: 1;
+        }
+
+        100% {
+          opacity: 0;
+          visibility: hidden;
+          pointer-events: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <img class="bg" src="gta.img/images.jpg" />
+
+    <div class="overlay"></div>
+
+    <div class="loading-screen">
+      <img class="loading-bg" src="gta.img/wp5334263.jpg" />
+
+      <div class="loading-content">
+        <img class="logo-gta" src="gta.img/GTA-5-Logo-650x366.png" />
+
+        <div class="loader"></div>
+
+        <h2>Entrando no GTA Online...</h2>
+      </div>
+    </div>
+
+    <a class="voltar" href="index.html">⬅ VOLTAR</a>
+
+    <div class="titulo-online">
+      <h1>GTA ONLINE</h1>
+    </div>
+
+    <div class="cards-online">
+      <div class="card">
+        <img src="gta.img/heist.jpg" />
+
+        <div class="conteudo-card">
+          <h2>HEISTS</h2>
+
+          <p>
+            Realize grandes roubos com sua equipe, invada bancos, cassinos e
+            conquiste milhões em Los Santos.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="gta.img/carros.jpg" />
+
+        <div class="conteudo-card">
+          <h2>CARROS</h2>
+
+          <p>
+            Customize veículos esportivos, super carros e motos lendárias para
+            dominar as ruas da cidade.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="gta.img/negocios.jpg" />
+
+        <div class="conteudo-card">
+          <h2>NEGÓCIOS</h2>
+
+          <p>
+            Construa seu império criminoso com boates, bunkers, tráfico e muito
+            mais no GTA Online.
+          </p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
